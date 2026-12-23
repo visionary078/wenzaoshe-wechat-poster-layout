@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>问造社Lab · {{ARTICLE_TITLE}}｜海报风公众号排版</title>
+<style>
+  *{box-sizing:border-box}
+  html{background:#e9edf5}
+  body{margin:0;min-height:100vh;color:#18223d;background-color:#e9edf5;
+    background-image:linear-gradient(rgba(24,34,61,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(24,34,61,.05) 1px,transparent 1px);
+    background-size:24px 24px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(20,29,51,.96);color:#fff;
+    box-shadow:0 8px 24px rgba(15,23,42,.22);backdrop-filter:blur(10px)}
+  .toolbar-inner{max-width:960px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .toolbar-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+  .toolbar-title i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ea580c;box-shadow:0 0 0 4px rgba(234,88,12,.22)}
+  .toolbar-title span{font-weight:500;color:#9eb0d6;margin-left:4px;font-size:12px}
+  .toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:8px 15px;
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.3px;white-space:nowrap;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:#2553d8;color:#fff}
+  .btn-primary:hover{background:#1d4ed8}
+  .btn-primary.done{background:#15803d}
+  .btn-secondary{background:rgba(255,255,255,.10);color:#e2e8f0;border:1px solid rgba(255,255,255,.18)}
+  .btn-secondary:hover{background:rgba(255,255,255,.18)}
+  .btn-secondary.active{background:#ea580c;border-color:#ea580c;color:#fff}
+  .hint{max-width:960px;margin:0 auto;padding:0 18px 10px;font-size:11px;line-height:1.6;color:#9eb0d6}
+  .stage{padding:24px 12px 64px}
+  .phone{width:375px;max-width:100%;margin:0 auto;border-radius:18px;overflow:hidden;background:#fafaf7;
+    box-shadow:0 24px 64px rgba(15,23,42,.20),0 0 0 1px rgba(24,34,61,.08);transition:width .25s ease}
+  body.poster-wide .phone{width:440px}
+  body.poster-wide [data-preview-root="article"]{max-width:440px!important}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    background:#18223d;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.3px;
+    box-shadow:0 12px 32px rgba(15,23,42,.30);transition:opacity .2s ease,transform .2s ease;z-index:30}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:600px){
+    html,body{background:#fafaf7;background-image:none}
+    .toolbar-title span,.hint,.hide-mobile{display:none}
+    .toolbar-inner{padding:10px 12px}
+    .btn{padding:7px 12px;font-size:12px}
+    .stage{padding:0}
+    .phone{width:100%!important;max-width:440px;border-radius:0;box-shadow:none}
+  }
+  @media print{
+    html,body{background:#fff;background-image:none}
+    .toolbar,.hint,.toast{display:none!important}
+    .stage{padding:0}
+    .phone{box-shadow:none;border-radius:0;width:440px!important;max-width:100%!important;margin:0 auto}
+    [data-preview-root="article"]{max-width:440px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-title"><i></i>问造社Lab · {{TOPIC_SHORT}}<span>海报风公众号排版 · 全内联样式</span></div>
+    <div class="toolbar-actions">
+      <button class="btn btn-secondary hide-mobile" id="modeBtn" type="button">切换长海报宽屏 (440px)</button>
+      <button class="btn btn-secondary" id="printBtn" type="button">导出海报 PDF</button>
+      <button class="btn btn-primary" id="copyBtn" type="button">复制公众号正文</button>
+    </div>
+  </div>
+  <div class="hint">问造社Lab「网格纸 + 蓝橙卡片 + Ask-8D 雷达图 + 深色宣言条」海报视觉风格，全部采用公众号兼容内联样式。点「复制公众号正文」直接粘贴进公众号后台（头图与尾图自动排除，发布时单独上传）；点「导出海报 PDF」可另存为长图/海报。</div>
+</div>
+<main class="stage">
+  <div class="phone">
+
+<section data-preview-root="article" style="width:100%;max-width:375px;margin:0 auto;background-color:#fafaf7;background-image:linear-gradient(rgba(27,36,59,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(27,36,59,0.045) 1px,transparent 1px);background-size:20px 20px;color:#2c364d;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;box-sizing:border-box;">
+  <section style="padding:14px 16px 26px;box-sizing:border-box;">
+
+    <!-- 顶部海报元信息栏 -->
+    <table style="width:100%;border-collapse:collapse;margin:0 0 12px;border-bottom:1px solid #dbe2ee;">
+      <tr>
+        <td style="padding:0 0 7px;font-size:9.5px;line-height:1.3;font-weight:800;letter-spacing:1.1px;color:#2553d8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">00 / {{CATEGORY_TAG}} · YOUTH AI LAB</td>
+        <td style="padding:0 0 7px;text-align:right;font-size:9px;line-height:1.3;font-weight:700;letter-spacing:.8px;color:#7b88a3;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">PLAY · ASK-8D</td>
+      </tr>
+    </table>
+
+    <!-- 标题（仅预览显示，复制正文时自动排除） -->
+    <h1 data-preview-only="title" style="margin:6px 0 12px;font-size:28px;line-height:1.36;font-weight:900;color:#18223d;letter-spacing:.2px;text-align:left;">主标题第一行<span style="color:#2553d8;">高亮词</span>，<br>主标题第二行</h1>
+
+    <!-- 问造社官方横版 Logo 头图（仅预览显示，发布时单独上传） -->
+    <section data-preview-only="brand-header" style="margin:0 0 12px;background-color:#ffffff;border:1px solid #dbe2ee;border-radius:10px;padding:8px;">
+      <img src="{{BRAND_HEADER_SRC}}" alt="问造社官方横版Logo" width="335" height="130" style="display:block;width:100%;max-width:335px;height:auto;margin:0 auto;border:0;border-radius:6px;">
+    </section>
+
+    <!-- 导语副标题条 -->
+    <section style="background-color:#eef3ff;border-left:3.5px solid #2553d8;border-radius:0 10px 10px 0;padding:10px 12px;margin:0 0 16px;">
+      <p style="margin:0;font-size:12.5px;line-height:1.72;color:#273558;font-weight:600;letter-spacing:.25px;text-align:left;">问造社Lab：站在孩子的需求这一边，陪他在玩中学，也陪他找到愿意主动向前的源动力。</p>
+    </section>
+
+    <!-- ==================== 板块 01 ==================== -->
+    <section style="margin:26px 0 14px;padding-top:10px;border-top:1.5px solid #dbe2ee;">
+      <table style="width:100%;border-collapse:collapse;margin:0 0 8px;">
+        <tr>
+          <td style="padding:0;font-size:10px;line-height:1.3;font-weight:800;letter-spacing:1.2px;color:#2553d8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">01 / SECTION KEYWORD</td>
+          <td style="padding:0;text-align:right;font-size:9.5px;line-height:1.3;font-weight:700;letter-spacing:1px;color:#7b88a3;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">SUB LABEL</td>
+        </tr>
+      </table>
+      <h2 style="margin:0;font-size:22px;line-height:1.42;font-weight:800;letter-spacing:.2px;color:#18223d;">章节大标题第一行，<br><span style="color:#2553d8;">章节大标题第二行</span></h2>
+    </section>
+
+    <!-- 标准阅读卡片 -->
+    <section style="background-color:#ffffff;border:1px solid #d7dfec;border-radius:12px;padding:14px 14px 13px;margin:0 0 12px;box-sizing:border-box;">
+      <p style="margin:0 0 13px;font-size:14.5px;line-height:1.82;letter-spacing:.35px;color:#33405c;text-align:justify;">正文段落示例，使用<span style="background-color:#e9f0ff;color:#1e40af;font-weight:700;padding:1px 5px;border-radius:4px;">蓝色关键词</span>、<span style="background-color:#fff1ea;color:#c94318;font-weight:700;padding:1px 5px;border-radius:4px;">橙色警示词</span>或<span style="background-color:#e7f7ee;color:#15803d;font-weight:700;padding:1px 5px;border-radius:4px;">绿色正向词</span>突出重点。</p>
+      <p style="margin:0;font-size:14.5px;line-height:1.82;letter-spacing:.35px;color:#33405c;text-align:justify;">收尾句用<strong style="color:#18223d;">深色加粗句</strong>强化核心结论。</p>
+    </section>
+
+    <!-- 高亮主题卡片（深色边框用 #2b3448；主推高亮边框用 #2553d8 + 阴影） -->
+    <section style="background-color:#ffffff;border:1.5px solid #2553d8;border-radius:12px;padding:14px 14px 13px;margin:0 0 12px;box-sizing:border-box;box-shadow:0 6px 18px rgba(37,83,216,0.10);">
+      <table style="width:100%;border-collapse:collapse;margin:0 0 8px;">
+        <tr>
+          <td style="padding:0;vertical-align:middle;font-size:15.5px;line-height:1.4;font-weight:800;color:#18223d;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background-color:#2553d8;vertical-align:middle;margin-right:6px;margin-bottom:2px;"></span>卡片主标题
+          </td>
+          <td style="padding:0;text-align:right;vertical-align:middle;white-space:nowrap;">
+            <span style="display:inline-block;background-color:#e9f0ff;color:#2553d8;font-size:10.5px;line-height:1.3;font-weight:800;padding:2px 8px;border-radius:999px;">STEP 01</span>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:0 0 9px;font-size:14px;line-height:1.78;color:#33405c;text-align:justify;">卡片说明正文内容。</p>
+      <section style="margin:0 0 9px;"><span style="display:inline-block;background-color:#f1f4f9;color:#475569;font-size:10.5px;line-height:1.3;font-weight:600;padding:3px 7px;border-radius:4px;margin:0 5px 5px 0;">标签一</span><span style="display:inline-block;background-color:#f1f4f9;color:#475569;font-size:10.5px;line-height:1.3;font-weight:600;padding:3px 7px;border-radius:4px;margin:0 5px 5px 0;">标签二</span></section>
+      <p style="margin:0;padding-top:8px;border-top:1px dashed #c7d6fa;font-size:12.5px;font-weight:800;color:#2553d8;">底部核心摘要句</p>
+    </section>
+
+    <!-- 深色海报宣言横幅 -->
+    <section style="background-color:#19233c;border-radius:12px;padding:15px 15px 16px;margin:14px 0 18px;box-sizing:border-box;box-shadow:0 8px 20px rgba(25,35,60,0.14);">
+      <table style="width:100%;border-collapse:collapse;margin:0 0 10px;">
+        <tr>
+          <td style="padding:0;vertical-align:middle;">
+            <span style="display:inline-block;background-color:#ea580c;color:#ffffff;font-size:10.5px;line-height:1.3;font-weight:800;letter-spacing:.4px;padding:3px 9px;border-radius:999px;">问造社Lab · 核心洞察</span>
+          </td>
+          <td style="padding:0;text-align:right;vertical-align:middle;font-size:9px;line-height:1.3;font-weight:700;letter-spacing:1px;color:#8295bf;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">CORE BELIEF</td>
+        </tr>
+      </table>
+      <p style="margin:0 0 10px;font-size:14.5px;line-height:1.82;letter-spacing:.3px;color:#f4f7fc;font-weight:500;text-align:justify;">深色宣言主体文字，重点使用<span style="color:#7dd3fc;font-weight:800;">天蓝高亮</span>或<span style="color:#ff9466;font-weight:800;">暖橙高亮</span>。</p>
+      <p style="margin:0;padding-top:9px;border-top:1px dashed rgba(158,176,214,0.32);font-size:14px;line-height:1.8;letter-spacing:.3px;color:#ff9466;font-weight:800;text-align:justify;">底部金句收束。</p>
+    </section>
+
+    <!-- 2x2 Bento 卡片网格 -->
+    <table style="width:100%;border-collapse:separate;border-spacing:0 8px;margin:0 0 6px;">
+      <tr>
+        <td style="width:49%;vertical-align:top;padding:0 4px 0 0;">
+          <section style="background-color:#ffffff;border:1.5px solid #2b3448;border-radius:11px;padding:11px 10px;height:100%;box-sizing:border-box;">
+            <p style="margin:0 0 6px;font-size:13.5px;font-weight:800;color:#18223d;"><span style="color:#2553d8;">●</span>要点一</p>
+            <p style="margin:0;font-size:12.5px;line-height:1.68;color:#475569;">精炼的卡片说明文案。</p>
+          </section>
+        </td>
+        <td style="width:49%;vertical-align:top;padding:0 0 0 4px;">
+          <section style="background-color:#ffffff;border:1.5px solid #2553d8;border-radius:11px;padding:11px 10px;height:100%;box-sizing:border-box;box-shadow:0 4px 12px rgba(37,83,216,0.09);">
+            <p style="margin:0 0 6px;font-size:13.5px;font-weight:800;color:#18223d;"><span style="color:#ea580c;">●</span>要点二</p>
+            <p style="margin:0;font-size:12.5px;line-height:1.68;color:#475569;">高亮主推卡片说明文案。</p>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td style="width:49%;vertical-align:top;padding:0 4px 0 0;">
+          <section style="background-color:#ffffff;border:1.5px solid #2b3448;border-radius:11px;padding:11px 10px;height:100%;box-sizing:border-box;">
+            <p style="margin:0 0 6px;font-size:13.5px;font-weight:800;color:#18223d;"><span style="color:#16a34a;">●</span>要点三</p>
+            <p style="margin:0;font-size:12.5px;line-height:1.68;color:#475569;">精炼的卡片说明文案。</p>
+          </section>
+        </td>
+        <td style="width:49%;vertical-align:top;padding:0 0 0 4px;">
+          <section style="background-color:#ffffff;border:1.5px solid #2b3448;border-radius:11px;padding:11px 10px;height:100%;box-sizing:border-box;">
+            <p style="margin:0 0 6px;font-size:13.5px;font-weight:800;color:#18223d;"><span style="color:#18223d;">●</span>要点四</p>
+            <p style="margin:0;font-size:12.5px;line-height:1.68;color:#475569;">精炼的卡片说明文案。</p>
+          </section>
+        </td>
+      </tr>
+    </table>
+
+    <!-- 暖橙色提示条 -->
+    <section style="background-color:#fff5f0;border:1px solid #fed7c3;border-left:3.5px solid #ea580c;border-radius:8px;padding:10px 12px;margin:0 0 12px;">
+      <p style="margin:0;font-size:13.5px;line-height:1.76;color:#7c2d12;font-weight:600;text-align:justify;">家长观察建议或行动提示文案。</p>
+    </section>
+
+    <!-- 深色序号清单框 -->
+    <section style="background-color:#19233c;border-radius:9px;padding:12px 13px;margin:0 0 12px;">
+      <p style="margin:0 0 5px;font-size:15.5px;line-height:1.65;font-weight:800;color:#ffffff;"><span style="color:#ff9466;margin-right:6px;">01</span>第一条清单问题或步骤</p>
+      <p style="margin:0 0 5px;font-size:15.5px;line-height:1.65;font-weight:800;color:#ffffff;"><span style="color:#ff9466;margin-right:6px;">02</span>第二条清单问题或步骤</p>
+      <p style="margin:0;font-size:15.5px;line-height:1.65;font-weight:800;color:#ffffff;"><span style="color:#ff9466;margin-right:6px;">03</span>第三条清单问题或步骤</p>
+    </section>
+
+    <!-- 问造社Lab 官方品牌收尾铭牌 -->
+    <section style="background-color:#19233c;border-radius:14px;padding:22px 16px 20px;margin:20px 0 0;text-align:center;box-shadow:0 8px 22px rgba(25,35,60,0.16);">
+      <section style="font-size:10px;line-height:1.3;font-weight:700;letter-spacing:2px;color:#8295bf;margin:0 0 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">WENZAOSHE LAB · YOUTH AI EDUCATION</section>
+      <section style="font-size:24px;line-height:1.4;font-weight:900;letter-spacing:1.5px;color:#ffffff;">问造社<span style="color:#ff7b47;">Lab</span></section>
+      <section style="width:28px;height:2.5px;background-color:#ea580c;margin:12px auto 11px;border-radius:2px;"><br></section>
+      <section style="font-size:17.5px;line-height:1.6;font-weight:800;letter-spacing:2px;color:#f8fafc;">让好奇心动手。</section>
+      <section style="margin-top:7px;font-size:11.5px;line-height:1.6;font-weight:600;letter-spacing:2.2px;color:#9eb0d6;">无问不造 · 无造不问</section>
+    </section>
+
+    <!-- 问造社Lab 官方品牌二维码尾图（仅预览显示，发布时单独上传） -->
+    <section data-preview-only="brand-tail" style="margin:14px 0 0;background-color:#ffffff;border:1px solid #dbe2ee;border-radius:12px;padding:8px;">
+      <img src="{{BRAND_TAIL_SRC}}" alt="问造社Lab文末品牌尾图：官方Logo、让好奇心动手、扫码关注问造社Lab公众号" width="335" height="143" style="display:block;width:100%;max-width:335px;height:auto;margin:0 auto;border:0;border-radius:8px;">
+    </section>
+
+  </section>
+</section>
+
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite">已复制，去公众号编辑器里粘贴吧</div>
+<div id="copyHolder" aria-hidden="true" style="position:fixed;left:-10000px;top:0;width:375px;opacity:0;pointer-events:none;"></div>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn');
+  var modeBtn=document.getElementById('modeBtn');
+  var printBtn=document.getElementById('printBtn');
+  var toast=document.getElementById('toast');
+  var holder=document.getElementById('copyHolder');
+  var timer;
+
+  modeBtn.addEventListener('click',function(){
+    var wide=document.body.classList.toggle('poster-wide');
+    modeBtn.classList.toggle('active',wide);
+    modeBtn.textContent=wide?'切回公众号手机列宽 (375px)':'切换长海报宽屏 (440px)';
+  });
+
+  printBtn.addEventListener('click',function(){
+    window.print();
+  });
+
+  function buildWechatCopy(){
+    var src=document.querySelector('[data-preview-root="article"]');
+    var clone=src.cloneNode(true);
+    clone.style.maxWidth='375px';
+    clone.querySelectorAll('h1,[data-preview-only]').forEach(function(el){el.remove();});
+    [clone].concat(Array.prototype.slice.call(clone.querySelectorAll('*'))).forEach(function(el){
+      Array.prototype.slice.call(el.attributes).forEach(function(a){
+        if(a.name==='id'||a.name==='class'||a.name.indexOf('data-')===0){el.removeAttribute(a.name);}
+      });
+    });
+    return clone;
+  }
+
+  function done(){
+    btn.textContent='已复制 ✓';
+    btn.classList.add('done');
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.textContent='复制公众号正文';
+      btn.classList.remove('done');
+      toast.classList.remove('show');
+    },2600);
+  }
+
+  btn.addEventListener('click',async function(){
+    holder.innerHTML='';
+    var clone=buildWechatCopy();
+    holder.appendChild(clone);
+    window.__lastCopyHtml=clone.outerHTML;
+    var ok=false;
+    if(navigator.clipboard && window.ClipboardItem){
+      try{
+        var htmlBlob=new Blob([clone.outerHTML],{type:'text/html'});
+        var textBlob=new Blob([clone.innerText],{type:'text/plain'});
+        await navigator.clipboard.write([new ClipboardItem({'text/html':htmlBlob,'text/plain':textBlob})]);
+        ok=true;
+      }catch(e){}
+    }
+    if(!ok){
+      var selection=window.getSelection();
+      var range=document.createRange();
+      range.selectNodeContents(holder);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try{ok=document.execCommand('copy');}catch(e){}
+      selection.removeAllRanges();
+    }
+    if(ok){done();}else{
+      btn.textContent='请手动全选正文复制';
+      setTimeout(function(){btn.textContent='复制公众号正文';},2200);
+    }
+  });
+})();
+</script>
+</body>
+</html>
